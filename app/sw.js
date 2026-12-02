@@ -1,6 +1,6 @@
 /* Service worker de ITSTBRegistro: guarda la app para abrirla sin internet.
  * Al cambiar cualquier archivo de la app, sube el número de VERSION. */
-const VERSION = 'itstb-v4';
+const VERSION = 'itstb-v5';
 const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'js/config.js', 'js/iconos.js',
   'js/cripto.js', 'js/qr.js', 'js/app.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
