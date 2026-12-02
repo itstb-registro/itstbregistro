@@ -1,0 +1,3 @@
+Guarda aquí el archivo jsQR.js (lector de QR para la cámara de la laptop):
+https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js
+(clic derecho > Guardar como... > jsQR.js)

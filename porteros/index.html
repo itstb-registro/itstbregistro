@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Portería · Control de Acceso Vehicular</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <!-- ================= LOGIN ================= -->
+  <main id="pantalla-login" class="login" hidden>
+    <header class="login-marca">
+      <div class="logo-grande" data-ico="shield" data-ico-tam="64"></div>
+      <div>
+        <h1>CONTROL DE<br>ACCESO VEHICULAR</h1>
+        <p class="institucion" data-institucion>TECNOLÓGICO</p>
+        <span class="etiqueta">Sistema de Gestión y Registro</span>
+      </div>
+    </header>
+
+    <form id="form-login" class="login-form" autocomplete="on">
+      <h2>Iniciar Sesión</h2>
+      <p class="sub">Ingresa tus credenciales para acceder al sistema</p>
+
+      <label class="etq" for="usuario">Usuario</label>
+      <div class="caja-input">
+        <span data-ico="user"></span>
+        <input id="usuario" name="usuario" placeholder="Tu usuario de portería" autocapitalize="none" autocomplete="username" required>
+      </div>
+
+      <label class="etq" for="password">Contraseña</label>
+      <div class="caja-input">
+        <span data-ico="lock"></span>
+        <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+        <button type="button" class="ver-pass" id="ver-pass" aria-label="Mostrar contraseña" data-ico="eye"></button>
+      </div>
+
+      <button type="button" class="enlace derecha" id="olvide">¿Olvidaste tu contraseña?</button>
+
+      <label class="recordar"><input type="checkbox" name="recordar" checked> Recordar mi sesión</label>
+
+      <p class="error" id="login-error" hidden></p>
+
+      <button class="btn-primario" type="submit"><span>INGRESAR</span><span data-ico="arrowr"></span></button>
+
+      <p class="pie-ayuda">¿No tienes cuenta? Solicita acceso con el Administrador</p>
+    </form>
+
+    <footer class="pie">v1.0 • <span data-institucion>Tecnológico</span> • Portería</footer>
+  </main>
+
+  <!-- ================= ESCÁNER ================= -->
+  <div id="pantalla-app" class="app" hidden>
+    <header class="barra-sup">
+      <div class="marca-mini">
+        <div class="logo-chico" data-ico="shield" data-ico-tam="30"></div>
+        <div><strong>CONTROL DE ACCESO VEHICULAR</strong><small data-institucion>TECNOLÓGICO</small></div>
+      </div>
+      <button class="chip-usuario" id="btn-menu">
+        <span data-ico="userc" data-ico-tam="26"></span>
+        <span><b id="u-nombre">portero</b><small id="u-rol">• Portero</small></span>
+      </button>
+    </header>
+
+    <div class="estado-red" id="estado-red">
+      <span class="punto"></span><span id="estado-texto">Conectando…</span>
+      <span class="pendientes" id="pendientes" hidden></span>
+    </div>
+
+    <main class="contenido">
+      <h1 class="titulo">ESCANEAR CÓDIGO QR</h1>
+      <p class="subtitulo">Escanea la credencial digital para registrar entrada o salida</p>
+
+      <h3 class="seccion">ESCÁNER DE CREDENCIAL</h3>
+      <div class="visor" id="visor">
+        <video id="video" muted playsinline></video>
+        <div class="visor-aviso" id="visor-aviso">
+          <span data-ico="camera" data-ico-tam="44"></span>
+          <span id="visor-texto">Toca para activar la cámara</span>
+        </div>
+        <div class="insignia-escaneo" id="insignia-escaneo" hidden><span class="punto"></span>Escaneando credencial digital…</div>
+        <div class="marco"><i></i><i></i><i></i><i></i></div>
+        <div class="laser"></div>
+      </div>
+      <button class="enlace centro" id="btn-manual">¿No lee el QR? Escribir folio o placas</button>
+
+      <h3 class="seccion">DATOS DE LA CREDENCIAL DETECTADA</h3>
+      <section class="tarjeta" id="tarjeta-datos">
+        <div class="vacio" id="datos-vacio">
+          <span data-ico="qr" data-ico-tam="40"></span>
+          <p>Apunta la cámara al QR de la credencial</p>
+        </div>
+        <div id="datos" hidden>
+          <div class="persona">
+            <div class="avatar" id="d-avatar">CH</div>
+            <div class="persona-info">
+              <h2 id="d-nombre">—</h2>
+              <div class="rejilla2">
+                <div><small>Número de control:</small><span id="d-control">—</span></div>
+                <div><small>Tipo de persona:</small><span id="d-tipo-persona">—</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="rejilla2 contacto">
+            <div><small>Correo:</small><span id="d-correo">—</span></div>
+            <div><small>Teléfono:</small><span id="d-telefono">—</span></div>
+          </div>
+          <h4 class="divisor"><span>DATOS DEL VEHÍCULO</span></h4>
+          <div class="rejilla2">
+            <div><small>Tipo de vehículo:</small><span id="d-tipo-veh">—</span></div>
+            <div><small>Placas:</small><span id="d-placas">—</span></div>
+            <div><small>Marca / Modelo:</small><span id="d-marca">—</span></div>
+            <div><small>Color:</small><span id="d-color">—</span></div>
+          </div>
+          <div class="centro"><span class="pastilla" id="d-estado">AUTORIZADO • VIGENTE</span></div>
+          <p class="nota-dato" id="d-nota" hidden></p>
+        </div>
+      </section>
+
+      <h3 class="seccion">TIPO DE ACCESO</h3>
+      <div class="tipos">
+        <button class="tipo tipo-entrada" id="t-entrada" type="button">
+          <span class="palomita" data-ico="check" data-ico-tam="18"></span>
+          <span data-ico="enter" data-ico-tam="44"></span>
+          <b>ENTRADA</b><small>Registrar ingreso</small>
+        </button>
+        <button class="tipo tipo-salida" id="t-salida" type="button">
+          <span class="palomita" data-ico="check" data-ico-tam="18"></span>
+          <span data-ico="exit" data-ico-tam="44"></span>
+          <b>SALIDA</b><small>Registrar egreso</small>
+        </button>
+      </div>
+
+      <button class="btn-primario" id="btn-confirmar" disabled><span data-ico="checkc"></span><span>CONFIRMAR REGISTRO</span></button>
+      <button class="enlace centro" id="btn-cancelar" hidden>Cancelar y escanear otro</button>
+
+      <p class="ultimo" id="ultimo">Último marcaje: —</p>
+    </main>
+  </div>
+
+  <!-- ================= MENÚ ================= -->
+  <div class="hoja" id="hoja" hidden>
+    <div class="hoja-caja">
+      <h3>Menú</h3>
+      <p class="hoja-info" id="hoja-info"></p>
+      <label class="opcion">Nombre de esta caseta
+        <input id="nombre-caseta" maxlength="60">
+      </label>
+      <label class="opcion-check"><input type="checkbox" id="auto-confirmar"> Registrar automáticamente al escanear (sin botón Confirmar)</label>
+      <button class="btn-secundario" id="btn-sync"><span data-ico="refresh"></span>Sincronizar ahora</button>
+      <button class="btn-secundario rojo" id="btn-salir"><span data-ico="exit"></span>Cerrar sesión</button>
+      <button class="enlace centro" id="btn-cerrar-hoja">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- ================= RESULTADO GRANDE ================= -->
+  <div class="destello" id="destello" hidden>
+    <span id="destello-ico"></span>
+    <b id="destello-titulo">ENTRADA</b>
+    <span id="destello-sub">Registrada</span>
+  </div>
+
+  <div class="avisos" id="avisos"></div>
+
+  <script src="js/vendor/jsQR.js" onerror="void 0"></script>
+  <script src="js/config.js"></script>
+  <script src="js/iconos.js"></script>
+  <script src="js/escaner.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
