@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12295a">
+  <title>ITSTBRegistro</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <!-- ================= BIENVENIDA ================= -->
+  <main id="v-bienvenida" class="vista bienvenida" hidden>
+    <svg class="circuito" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#5f8fe0" stroke-width="1.4" opacity=".35">
+        <path d="M200 0v60q0 40 40 40h120q40 0 40 40v80"/><path d="M150 78h170q30 0 30 30v110"/>
+        <path d="M230 94h80q22 0 22 22v60"/><circle cx="150" cy="78" r="4" fill="#5f8fe0"/><circle cx="230" cy="94" r="4" fill="#5f8fe0"/>
+        <circle cx="310" cy="170" r="140"/><circle cx="330" cy="140" r="110"/>
+        <path d="M0 360l60 60q20 20 20 50v200"/><path d="M0 390l45 45q15 15 15 40v220"/>
+        <path d="M0 470h90q20 0 35-20l25-25h40"/><circle cx="190" cy="425" r="4" fill="#7fe0ef"/>
+      </g>
+    </svg>
+    <div class="bv-centro">
+      <div class="logo-xl" data-ico="shield" data-ico-tam="96"></div>
+      <h1 class="bv-marca" data-institucion>TECNOLÓGICO</h1>
+      <p class="bv-sistema">SISTEMA DE ACCESO VEHICULAR</p>
+      <h2 class="bv-hola">¡BIENVENIDO!</h2>
+      <p class="bv-sub">Control de Acceso Vehicular • <span data-institucion-normal>Tecnológico</span></p>
+      <svg class="ilustracion" viewBox="0 0 220 110" aria-hidden="true">
+        <defs><linearGradient id="gAuto" x1="0" x2="1"><stop offset="0" stop-color="#e8eef9"/><stop offset="1" stop-color="#b8c8e6"/></linearGradient></defs>
+        <path d="M8 62q-6 0-6 8v14q0 6 6 6h10q2 8 10 8t10-8h48q2 8 10 8t10-8h8V52l-14-20q-4-6-12-6H40q-8 0-12 6L18 50q-10 2-10 12z" fill="url(#gAuto)" opacity=".9"/>
+        <path d="M34 50l9-15q2-3 6-3h40q4 0 6 4l7 14z" fill="#9db3dc"/>
+        <rect x="120" y="14" width="80" height="80" rx="14" fill="rgba(255,255,255,.14)" stroke="#8de6f0" stroke-width="2.5"/>
+        <g fill="#fff"><rect x="134" y="28" width="16" height="16"/><rect x="170" y="28" width="16" height="16"/><rect x="134" y="64" width="16" height="16"/>
+          <rect x="154" y="28" width="6" height="6"/><rect x="156" y="40" width="10" height="6"/><rect x="154" y="52" width="6" height="10"/>
+          <rect x="164" y="54" width="22" height="6"/><rect x="170" y="66" width="6" height="14"/><rect x="180" y="70" width="6" height="10"/><rect x="156" y="70" width="10" height="10"/></g>
+        <g fill="#0f2a5e"><rect x="138" y="32" width="8" height="8"/><rect x="174" y="32" width="8" height="8"/><rect x="138" y="68" width="8" height="8"/></g>
+        <path d="M-10 70h40l12-12h20" stroke="#7fe0ef" stroke-width="2" fill="none"/><circle cx="62" cy="58" r="3.5" fill="#7fe0ef"/>
+      </svg>
+    </div>
+    <div class="bv-tarjeta">
+      <button class="btn-verde" id="bv-instalar" hidden><span data-ico="download"></span><span>Instalar la app en mi teléfono</span></button>
+      <button class="btn-azul" id="bv-ver"><span>Ver mi Credencial Digital</span><span class="der" data-ico="qr"></span><span data-ico="chevron"></span></button>
+      <button class="btn-borde" id="bv-registro"><span data-ico="userplus"></span><span>Registrarse por primera vez</span></button>
+      <a class="enlace-gris" href="/panel/">Iniciar Sesión (Administrador)</a>
+    </div>
+    <p class="bv-pie"><span data-institucion-normal>Tecnológico</span> • ITSTBRegistro v1.0</p>
+  </main>
+
+  <!-- ================= REGISTRO ================= -->
+  <div id="v-registro" class="vista con-barra" hidden>
+    <header class="barra">
+      <button class="barra-izq" id="reg-volver"><span data-ico="chevronl"></span>Volver</button>
+      <div class="barra-marca"><span class="logo-s" data-ico="shield" data-ico-tam="22"></span><b data-institucion>TECNOLÓGICO</b></div>
+      <button class="barra-der" data-ayuda><span data-ico="help"></span>Ayuda</button>
+    </header>
+    <main class="contenido">
+      <h1 class="titulo">Registro de Usuario</h1>
+      <p class="subtitulo" id="reg-sub">Crea tu credencial digital para acceso vehicular</p>
+      <div class="pasos"><i id="paso-p1" class="activo"></i><i id="paso-p2"></i><span id="paso-texto">Paso 1 de 2: Datos personales</span></div>
+
+      <form id="form-registro" novalidate>
+        <section class="tarjeta" id="sec-personales">
+          <div class="tarjeta-tit"><h3>DATOS PERSONALES</h3>
+            <span class="foto-estado" id="foto-texto">Foto (opcional)</span>
+          </div>
+          <div class="foto-botones">
+            <label class="foto-chip"><input type="file" accept="image/*" capture="user" id="foto-camara" hidden>
+              <span data-ico="camera" data-ico-tam="18"></span><span>Tomar foto</span></label>
+            <label class="foto-chip"><input type="file" accept="image/*" id="foto-galeria" hidden>
+              <span data-ico="image" data-ico-tam="18"></span><span>Galería</span></label>
+          </div>
+          <div class="foto-vista" id="foto-vista" hidden><img id="foto-img" alt="Tu foto"><button type="button" class="enlace" id="foto-quitar">Quitar foto</button></div>
+          <label class="campo">Nombre completo *<input name="nombre_completo" autocomplete="name" required minlength="3" maxlength="150"></label>
+          <div class="fila2">
+            <label class="campo">Número de control <span id="nc-req">*</span><input name="numero_control" maxlength="30" inputmode="text"></label>
+            <label class="campo">Tipo de persona<select name="tipo_persona">
+              <option value="ALUMNO">Alumno</option><option value="DOCENTE">Docente</option>
+              <option value="ADMINISTRATIVO">Administrativo</option><option value="VISITANTE">Visitante</option></select></label>
+          </div>
+          <div class="fila2 fila-correo">
+            <label class="campo">Correo institucional *<input name="correo" type="email" autocomplete="email" required maxlength="150"></label>
+            <label class="campo">Teléfono *<input name="telefono" type="tel" autocomplete="tel" required maxlength="20"></label>
+          </div>
+        </section>
+
+        <section class="tarjeta" id="sec-vehiculo" hidden>
+          <div class="tarjeta-tit"><h3>DATOS DEL VEHÍCULO</h3></div>
+          <p class="quien" id="reg-quien" hidden></p>
+          <div class="fila2">
+            <label class="campo">Tipo de vehículo *<select name="tipo_vehiculo_id" id="sel-tipo" required></select></label>
+            <label class="campo">Placas *<input name="placas" class="mayus" required maxlength="15" autocapitalize="characters"></label>
+          </div>
+          <div class="fila2">
+            <label class="campo">Marca *<input name="marca" required maxlength="40"></label>
+            <label class="campo">Modelo *<input name="modelo" required maxlength="40"></label>
+          </div>
+          <div class="fila2">
+            <label class="campo">Color *<input name="color" required maxlength="30"></label>
+            <div></div>
+          </div>
+        </section>
+
+        <p class="error" id="reg-error" hidden></p>
+        <button class="btn-azul grande" id="reg-siguiente" type="button"><span>SIGUIENTE</span><span data-ico="chevron"></span></button>
+        <button class="btn-azul grande" id="reg-enviar" type="submit" hidden><span data-ico="qr"></span><span>REGISTRAR Y GENERAR QR</span></button>
+        <button class="enlace centro" id="reg-atras" type="button" hidden>Regresar a datos personales</button>
+      </form>
+      <p class="legal">Al registrarte aceptas las <button class="enlace" data-politicas>políticas de acceso vehicular</button></p>
+      <p class="pie">Control de Acceso Vehicular • <span data-institucion-normal>Tecnológico</span></p>
+    </main>
+  </div>
+
+  <!-- ================= APP (credencial / vehículos / ajustes) ================= -->
+  <div id="v-app" class="vista con-barra con-nav" hidden>
+    <header class="barra">
+      <div class="avatar-mini" id="avatar-mini"></div>
+      <div class="barra-marca"><span class="logo-s" data-ico="shield" data-ico-tam="22"></span><b data-institucion>TECNOLÓGICO</b></div>
+      <div class="barra-acciones">
+        <button class="icono-btn" data-ir="ajustes" aria-label="Ajustes" data-ico="gear" data-ico-tam="26"></button>
+        <button class="icono-btn ayuda" data-ayuda><span data-ico="help" data-ico-tam="26"></span><small>Ayuda</small></button>
+      </div>
+    </header>
+
+    <!-- Inicio -->
+    <main class="contenido pestana" id="p-inicio">
+      <h1 class="titulo" id="hola">Hola</h1>
+      <p class="subtitulo" id="hola-sub">Tu credencial digital está lista para escaneo</p>
+      <div id="credencial"></div>
+      <button class="btn-azul" data-accion="otro"><span data-ico="carplus"></span><span>REGISTRAR OTRO VEHÍCULO</span></button>
+      <button class="btn-borde" data-ir="vehiculos"><span data-ico="car"></span><span id="btn-mis">Ver mis vehículos registrados</span></button>
+      <button class="btn-borde" data-accion="ampliar"><span data-ico="expand"></span><span>Ampliar código QR</span></button>
+    </main>
+
+    <!-- Mis vehículos -->
+    <main class="contenido pestana" id="p-vehiculos" hidden>
+      <h1 class="titulo">Mis Vehículos</h1>
+      <p class="subtitulo">Cada vehículo tiene su propio código QR. Toca uno para mostrarlo.</p>
+      <div id="lista-vehiculos"></div>
+      <button class="btn-azul" data-accion="otro"><span data-ico="carplus"></span><span>REGISTRAR OTRO VEHÍCULO</span></button>
+    </main>
+
+    <!-- Ajustes -->
+    <main class="contenido pestana" id="p-ajustes" hidden>
+      <h1 class="titulo">Ajustes</h1>
+      <section class="tarjeta lista-ajustes">
+        <div class="fila-ajuste"><span>Estado de la conexión</span><b id="aj-red">—</b></div>
+        <div class="fila-ajuste"><span>Última verificación</span><b id="aj-verif">—</b></div>
+        <div class="fila-ajuste"><span>Credenciales en este teléfono</span><b id="aj-total">0</b></div>
+        <button class="btn-borde" id="aj-verificar"><span data-ico="refresh"></span><span>Verificar mi credencial ahora</span></button>
+        <button class="btn-borde rojo" id="aj-borrar"><span data-ico="trash"></span><span>Borrar mis datos de este teléfono</span></button>
+      </section>
+      <p class="nota">Tu QR vive en este teléfono y funciona sin internet. Si cambias de teléfono o borras los datos,
+        pide en administración que te generen un QR nuevo.</p>
+      <p class="pie">ITSTBRegistro v1.0 • <span data-institucion-normal>Tecnológico</span></p>
+    </main>
+
+    <nav class="nav-inferior">
+      <button data-ir="inicio" class="activo"><span data-ico="home" data-ico-tam="26"></span>Inicio</button>
+      <button data-ir="vehiculos"><span data-ico="car" data-ico-tam="26"></span>Mis Vehículos</button>
+      <button data-ir="ajustes"><span data-ico="gear" data-ico-tam="26"></span>Ajustes</button>
+    </nav>
+  </div>
+
+  <!-- QR ampliado -->
+  <div class="qr-grande" id="qr-grande" hidden>
+    <div class="qr-grande-caja">
+      <b id="qrg-nombre"></b>
+      <div id="qrg-qr"></div>
+      <span class="qrg-folio" id="qrg-folio"></span>
+      <small>Sube el brillo de tu pantalla • Toca para cerrar</small>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" hidden><div class="modal-caja"><div id="modal-cuerpo"></div>
+    <button class="btn-azul" id="modal-ok">Entendido</button></div></div>
+
+  <div class="avisos" id="avisos"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/iconos.js"></script>
+  <script src="js/cripto.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
